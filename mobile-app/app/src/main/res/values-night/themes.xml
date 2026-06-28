@@ -1,0 +1,11 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.SafeStep" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">@color/navy_bg</item>
+        <item name="android:navigationBarColor">@color/navy_bg</item>
+        <item name="colorPrimary">@color/blue_accent</item>
+        <item name="colorPrimaryContainer">@color/navy_bg</item>
+        <item name="colorSecondary">@color/blue_accent</item>
+        <item name="colorAccent">@color/blue_accent</item>
+    </style>
+</resources>

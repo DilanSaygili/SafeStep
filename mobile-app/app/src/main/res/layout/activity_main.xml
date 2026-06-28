@@ -1,0 +1,591 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/navy_bg"
+    android:fillViewport="false"
+    android:fitsSystemWindows="true"
+    android:clipToPadding="false"
+    android:paddingBottom="96dp"
+    android:scrollbarStyle="outsideOverlay"
+    android:overScrollMode="ifContentScrolls">
+
+    <LinearLayout
+        android:id="@+id/rootContent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="140dp">
+
+        <LinearLayout
+            android:id="@+id/cardHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/tvTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="SafeStep"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_primary"
+                    android:includeFontPadding="false" />
+
+                <Button
+                    android:id="@+id/btnSettings"
+                    android:layout_width="42dp"
+                    android:layout_height="36dp"
+                    android:text="i"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:contentDescription="Bilgilendirme"
+                    android:background="@drawable/bg_btn_neutral"
+                    android:backgroundTint="@null"
+                    android:minHeight="0dp"
+                    android:minWidth="0dp"
+                    android:padding="0dp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Akıllı gözlük kontrol merkezi"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_secondary"
+                android:layout_marginTop="3dp"
+                android:includeFontPadding="false" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_pill"
+                android:orientation="horizontal"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:layout_marginTop="9dp"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="34dp"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="🔊"
+                    android:textSize="23sp"
+                    android:textColor="@color/blue_accent" />
+
+                <TextView
+                    android:id="@+id/tvHint"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="İpucu: Butona bir kez dokununca işlevi sesli okunur, çift dokununca işlem gerçekleştirilir."
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:lineSpacingExtra="1dp"
+                    android:textColor="@color/text_primary"
+                    android:paddingStart="8dp"
+                    android:maxLines="2" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/cardStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="7dp"
+            android:layout_marginTop="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="38dp"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="🔗"
+                    android:textSize="22sp" />
+
+                <TextView
+                    android:id="@+id/tvConnStatus"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:text="Durum: Bağlı değil"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_primary" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#22466E" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="38dp"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="👓"
+                    android:textSize="22sp" />
+
+                <TextView
+                    android:id="@+id/tvPowerStatus"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:text="Gözlük: Kapalı"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/red_bad" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#22466E" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="38dp"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="⏱"
+                    android:textSize="22sp"
+                    android:textColor="@color/blue_accent" />
+
+                <TextView
+                    android:id="@+id/tvUsageTime"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:text="Kullanım Süresi: 00:00:00"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_primary" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#22466E" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="38dp"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="💬"
+                    android:textSize="22sp" />
+
+                <TextView
+                    android:id="@+id/tvLastMsg"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:text="Son Mesaj: —"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_primary" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvSectionConnection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Bağlantı"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            android:textColor="@color/text_primary"
+            android:paddingTop="7dp"
+            android:paddingBottom="5dp"
+            android:includeFontPadding="false" />
+
+        <Button
+            android:id="@+id/btnConnect"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:text="Cihaz Seç/Bağlan"
+            android:textSize="15sp"
+            android:drawableStart="@drawable/ic_bt_white"
+            android:drawablePadding="18dp"
+            android:textStyle="bold"
+            android:textAllCaps="false"
+            android:textColor="@color/text_primary"
+            android:background="@drawable/bg_btn_neutral"
+            android:backgroundTint="@null"
+            android:minHeight="0dp"
+            android:minWidth="0dp"
+            android:padding="0dp" />
+
+        <Button
+            android:id="@+id/btnDisconnect"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:text="Bağlantıyı Kes"
+            android:textSize="15sp"
+            android:drawableStart="@drawable/ic_disconnect_white"
+            android:drawablePadding="18dp"
+            android:textStyle="bold"
+            android:textAllCaps="false"
+            android:layout_marginTop="6dp"
+            android:textColor="@color/text_primary"
+            android:background="@drawable/bg_btn_neutral"
+            android:backgroundTint="@null"
+            android:minHeight="0dp"
+            android:minWidth="0dp"
+            android:padding="0dp" />
+
+        <Button
+            android:id="@+id/btnPower"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:text="Gözlüğü Aç"
+            android:textSize="15sp"
+            android:drawableStart="@drawable/ic_glasses_white"
+            android:drawablePadding="18dp"
+            android:textStyle="bold"
+            android:textAllCaps="false"
+            android:layout_marginTop="6dp"
+            android:textColor="@color/text_primary"
+            android:background="@drawable/bg_btn_neutral"
+            android:backgroundTint="@null"
+            android:minHeight="0dp"
+            android:minWidth="0dp"
+            android:padding="0dp" />
+
+        <TextView
+            android:id="@+id/tvSectionVoice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ses Ayarları"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            android:textColor="@color/text_primary"
+            android:paddingTop="7dp"
+            android:paddingBottom="5dp"
+            android:includeFontPadding="false" />
+
+        <LinearLayout
+            android:id="@+id/cardVoice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:padding="7dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="34dp"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="🔊"
+                    android:textSize="21sp" />
+
+                <TextView
+                    android:id="@+id/tvLabelVolume"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1.2"
+                    android:gravity="center_vertical"
+                    android:text="Ses Seviyesi"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_primary"
+                    android:maxLines="1" />
+
+                <Button
+                    android:id="@+id/btnVolMinus"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="0.82"
+                    android:text="−"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textAllCaps="false"
+                    android:background="@drawable/bg_btn_neutral"
+                    android:backgroundTint="@null"
+                    android:textColor="@color/text_primary"
+                    android:minHeight="0dp"
+                    android:minWidth="0dp"
+                    android:padding="0dp" />
+
+                <TextView
+                    android:id="@+id/tvVolValue"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="0.82"
+                    android:gravity="center"
+                    android:text="80%"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_primary"
+                    android:background="@drawable/bg_pill"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginEnd="6dp" />
+
+                <Button
+                    android:id="@+id/btnVolPlus"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="0.82"
+                    android:text="+"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textAllCaps="false"
+                    android:background="@drawable/bg_btn_neutral"
+                    android:backgroundTint="@null"
+                    android:textColor="@color/text_primary"
+                    android:minHeight="0dp"
+                    android:minWidth="0dp"
+                    android:padding="0dp" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#22466E"
+                android:layout_marginTop="3dp"
+                android:layout_marginBottom="3dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="34dp"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="≋"
+                    android:textSize="25sp"
+                    android:textColor="@color/blue_accent" />
+
+                <TextView
+                    android:id="@+id/tvLabelRate"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1.2"
+                    android:gravity="center_vertical"
+                    android:text="Konuşma Hızı"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_primary"
+                    android:maxLines="1" />
+
+                <Button
+                    android:id="@+id/btnRateMinus"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="0.82"
+                    android:text="−"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textAllCaps="false"
+                    android:background="@drawable/bg_btn_neutral"
+                    android:backgroundTint="@null"
+                    android:textColor="@color/text_primary"
+                    android:minHeight="0dp"
+                    android:minWidth="0dp"
+                    android:padding="0dp" />
+
+                <TextView
+                    android:id="@+id/tvRateValue"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="0.82"
+                    android:gravity="center"
+                    android:text="1.00x"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_primary"
+                    android:background="@drawable/bg_pill"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginEnd="6dp" />
+
+                <Button
+                    android:id="@+id/btnRatePlus"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="0.82"
+                    android:text="+"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textAllCaps="false"
+                    android:background="@drawable/bg_btn_neutral"
+                    android:backgroundTint="@null"
+                    android:textColor="@color/text_primary"
+                    android:minHeight="0dp"
+                    android:minWidth="0dp"
+                    android:padding="0dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvSectionLanguage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Dil"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            android:textColor="@color/text_primary"
+            android:paddingTop="7dp"
+            android:paddingBottom="5dp"
+            android:includeFontPadding="false" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnLangTr"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="🇹🇷  Türkçe"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:background="@drawable/bg_btn_neutral"
+                android:backgroundTint="@null"
+                android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:padding="0dp" />
+
+            <Button
+                android:id="@+id/btnLangEn"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="🇬🇧  English"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:background="@drawable/bg_btn_neutral"
+                android:backgroundTint="@null"
+                android:layout_marginStart="10dp"
+                android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:padding="0dp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvSectionTalkBack"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="TalkBack Modu"
+            android:textStyle="bold"
+            android:textSize="15sp"
+            android:textColor="@color/text_primary"
+            android:paddingTop="7dp"
+            android:paddingBottom="4dp"
+            android:includeFontPadding="false" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnTalkBackOn"
+                android:layout_width="0dp"
+                android:layout_height="39dp"
+                android:layout_weight="1"
+                android:text="TalkBack Aktif"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:background="@drawable/bg_btn_neutral"
+                android:backgroundTint="@null"
+                android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:padding="0dp" />
+
+            <Button
+                android:id="@+id/btnTalkBackOff"
+                android:layout_width="0dp"
+                android:layout_height="39dp"
+                android:layout_weight="1"
+                android:text="TalkBack Devre Dışı"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:background="@drawable/bg_btn_neutral"
+                android:backgroundTint="@null"
+                android:layout_marginStart="10dp"
+                android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:padding="0dp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvSectionLastMsg"
+            android:layout_width="1dp"
+            android:layout_height="1dp"
+            android:visibility="gone"
+            android:text="Son Mesaj" />
+
+    </LinearLayout>
+</ScrollView>

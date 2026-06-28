@@ -1,0 +1,31 @@
+# macOS
+.DS_Store
+__MACOSX/
+
+# Android / Gradle
+.gradle/
+.idea/
+.kotlin/
+build/
+*/build/
+local.properties
+*.iml
+
+# Kotlin / Java
+*.class
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# Secrets / local configuration
+.env
+*.pem
+*.key
+
+# Large media files
+*.mp4
+*.mov
